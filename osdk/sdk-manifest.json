@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-public-malak-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiPublicMalak",
+  "ontologySha256": "65f2b44f9258b8a4a651975b6ddcc3e86293c3eda076af42edb95f7ce0e0f1f6",
+  "ontologyMetadataSha256": "668874ada9ebe0cf2c5b782f7e05fb0bbcd92793480e5996235c6321a566ef63",
+  "sdkTreeSha256": "186c47c9736dc869e531926738f39d86f18b0f0301938131aa911925cf147a49",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6f38ee8c3441f61447ab0ab87cb41a8e67a1e6d1911cdc315b91781d98421697"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d1d3cc6f3f0f10ebee314aea5eb23dba3b4fb813cc84d1d48a4ded9f37bdf615"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "59c3d9b454895dfb5790eade7aacc688905f3502ed08b61772211582fe158186"
+    },
+    {
+      "path": "sdk/ontology/actions/approveIntelligenceSignal.ts",
+      "sha256": "467160bdb62d69efaab744c4e35d788e11a2b18e4dc1f9cc1b09ace3e07fedb7"
+    },
+    {
+      "path": "sdk/ontology/actions/flagEngagementAnomaly.ts",
+      "sha256": "6c594799de20ed866177f8797a88a357498b61cd5a5d2df8ba283bb6783bf293"
+    },
+    {
+      "path": "sdk/ontology/actions/launchCampaign.ts",
+      "sha256": "7b1f792b5e2b60cf9cae295225aab497b1257ac3a24ae93f8f5cf9471d41d282"
+    },
+    {
+      "path": "sdk/ontology/actions/pauseCampaign.ts",
+      "sha256": "6aec535d64c0230119130ff217f99b8bbaf9e116469d35270281bee0f4b17b2d"
+    },
+    {
+      "path": "sdk/ontology/actions/updateAudienceTargeting.ts",
+      "sha256": "147d32f3c5224d39a47aded9e1408dc7c864992b7dd17f6798edcfd88003abf6"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "3fa61087419eafe95af47e7800ef4f3afbfbf911521460539d6ef0061f5c61c1"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b648a7b3cb4e89b5a44c26f5fa6c81ea194b76aa09b1d8097f92a83b68c93fe8"
+    },
+    {
+      "path": "sdk/ontology/objects/AdCampaign.ts",
+      "sha256": "4be7292eca877ff749336bc2afe91ea5a1847d7ed647c2dab44f04326a74bf73"
+    },
+    {
+      "path": "sdk/ontology/objects/AdCreative.ts",
+      "sha256": "673010d39b50e730856c27f4d35200aa1e0c763e1d29e51af9562be572f63410"
+    },
+    {
+      "path": "sdk/ontology/objects/AudienceSegment.ts",
+      "sha256": "33e190fde20a7fd88332bb7bdf1cc219230eff69a3e32c2a6b75b827763f004d"
+    },
+    {
+      "path": "sdk/ontology/objects/EngagementMetric.ts",
+      "sha256": "8e2c05c43198b9e2f1cd421a11578cda6d6417ada34bcbf062e7948c90619566"
+    },
+    {
+      "path": "sdk/ontology/objects/IntelligenceSignal.ts",
+      "sha256": "bda804023c4a373f60a5898a556156650a80e7ff52d03428433f12fd428c1b3b"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
