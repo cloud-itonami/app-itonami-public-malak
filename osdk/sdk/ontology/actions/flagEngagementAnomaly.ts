@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace flagEngagementAnomaly {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    anomalyDescription: {
+      displayName: 'AnomalyDescription';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,17 +41,17 @@ export namespace flagEngagementAnomaly {
       nullable: false;
       type: 'string';
     };
-    eventTimestamp: {
-      displayName: 'EventTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    flaggedAt: {
+      displayName: 'FlaggedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -47,23 +59,29 @@ export namespace flagEngagementAnomaly {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    isResolved: {
+      displayName: 'IsResolved';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    metricType: {
-      displayName: 'MetricType';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    metricValue: {
-      displayName: 'MetricValue';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    severityLevel: {
+      displayName: 'SeverityLevel';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +98,32 @@ export namespace flagEngagementAnomaly {
   };
 
   /**
-   * Marks an engagement metric record as requiring fraud verification review by an operator.
+   * Creates a new anomaly record linked to a flagged engagement metric, recording the severity level and timestamp.
    */
   export interface Params {
+    readonly anomalyDescription: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly eventTimestamp: ActionParam.PrimitiveType<'timestamp'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly flaggedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly metricType: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly metricValue: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly severityLevel: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace flagEngagementAnomaly {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks an engagement metric record as requiring fraud verification review by an operator.
+     * Creates a new anomaly record linked to a flagged engagement metric, recording the severity level and timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: flagEngagementAnomaly.Params,
@@ -124,31 +148,34 @@ export namespace flagEngagementAnomaly {
 }
 
 /**
- * Marks an engagement metric record as requiring fraud verification review by an operator.
+ * Creates a new anomaly record linked to a flagged engagement metric, recording the severity level and timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} anomalyDescription
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"timestamp">} eventTimestamp
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} flaggedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} metricType
- * @param {ActionParam.PrimitiveType<"double">} metricValue
+ * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} severityLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface flagEngagementAnomaly extends ActionDefinition<flagEngagementAnomaly.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'flagEngagementAnomaly';
-    description: 'Marks an engagement metric record as requiring fraud verification review by an operator.';
+    description: 'Creates a new anomaly record linked to a flagged engagement metric, recording the severity level and timestamp.';
     displayName: 'Flag Engagement Anomaly';
     modifiedEntities: {
-      EngagementMetric: {
+      CampaignAnomaly: {
         created: true;
         modified: false;
       };

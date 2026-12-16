@@ -1,23 +1,32 @@
 {
   "actionTypes": {
-    "approve-intelligence-signal": {
-      "apiName": "approve-intelligence-signal",
-      "description": "Approves a pending intelligence signal for automated application to campaign optimization.",
-      "displayName": "Approve Intelligence Signal",
+    "approve-ad-creative": {
+      "apiName": "approve-ad-creative",
+      "description": "Approves a creative asset for campaign delivery by setting isApproved to true and recording the approval timestamp.",
+      "displayName": "Approve Ad Creative",
       "operations": [
         {
-          "objectTypeApiName": "IntelligenceSignal",
+          "objectTypeApiName": "AdCreative",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "confidenceScore": {
+        "approvedAt": {
           "dataType": {
-            "type": "double"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "ConfidenceScore",
-          "required": true,
+          "displayName": "ApprovedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -26,6 +35,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "creativeTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CreativeTitle",
           "required": true,
           "typeClasses": []
         },
@@ -74,13 +92,13 @@
             }
           }
         },
-        "generatedAt": {
+        "formatType": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "GeneratedAt",
-          "required": false,
+          "displayName": "FormatType",
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -118,22 +136,207 @@
             }
           }
         },
-        "requiresReview": {
+        "isApproved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "RequiresReview",
-          "required": false,
+          "displayName": "IsApproved",
+          "required": true,
           "typeClasses": []
         },
-        "signalPayload": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SignalPayload",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
           "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.approve-ad-creative",
+      "status": "ACTIVE"
+    },
+    "approve-intelligence-signal": {
+      "apiName": "approve-intelligence-signal",
+      "description": "Marks an intelligence signal as reviewed and approved (isApproved=true) for downstream campaign optimization actions.",
+      "displayName": "Approve Intelligence Signal",
+      "operations": [
+        {
+          "objectTypeApiName": "IntelligenceSignal",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidenceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConfidenceScore",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "detectedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DetectedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isApproved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsApproved",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "signalType": {
@@ -169,15 +372,33 @@
     },
     "flag-engagement-anomaly": {
       "apiName": "flag-engagement-anomaly",
-      "description": "Marks an engagement metric record as requiring fraud verification review by an operator.",
+      "description": "Creates a new anomaly record linked to a flagged engagement metric, recording the severity level and timestamp.",
       "displayName": "Flag Engagement Anomaly",
       "operations": [
         {
-          "objectTypeApiName": "EngagementMetric",
+          "objectTypeApiName": "CampaignAnomaly",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "anomalyDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AnomalyDescription",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -202,15 +423,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "eventTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EventTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -240,6 +452,15 @@
               }
             }
           }
+        },
+        "flaggedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FlaggedAt",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -276,30 +497,39 @@
             }
           }
         },
-        "isVerified": {
+        "isResolved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsVerified",
+          "displayName": "IsResolved",
           "required": false,
           "typeClasses": []
         },
-        "metricType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MetricType",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "metricValue": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MetricValue",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "severityLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SeverityLevel",
           "required": true,
           "typeClasses": []
         },
@@ -327,7 +557,7 @@
     },
     "launch-campaign": {
       "apiName": "launch-campaign",
-      "description": "Transitions an advertisement campaign from draft status to active, initiating ad delivery across targeted audience segments.",
+      "description": "Initiates a new ad campaign by setting isActive to true and recording the launchedAt timestamp. Requires VALIDATE_AND_EXECUTE execution mode.",
       "displayName": "Launch Campaign",
       "operations": [
         {
@@ -336,12 +566,12 @@
         }
       ],
       "parameters": {
-        "budgetAmount": {
+        "budgetAllocation": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "BudgetAmount",
+          "displayName": "BudgetAllocation",
           "required": true,
           "typeClasses": []
         },
@@ -352,6 +582,15 @@
           "description": "",
           "displayName": "CampaignName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -449,25 +688,34 @@
           },
           "description": "",
           "displayName": "IsActive",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "startDate": {
+        "launchedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartDate",
+          "displayName": "LaunchedAt",
           "required": false,
           "typeClasses": []
         },
-        "status": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,7 +742,7 @@
     },
     "pause-campaign": {
       "apiName": "pause-campaign",
-      "description": "Suspends active ad delivery for a campaign while preserving all creative and targeting configurations.",
+      "description": "Suspends an active campaign by setting isActive to false, halting creative delivery and audience targeting.",
       "displayName": "Pause Campaign",
       "operations": [
         {
@@ -503,12 +751,12 @@
         }
       ],
       "parameters": {
-        "budgetAmount": {
+        "budgetAllocation": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "BudgetAmount",
+          "displayName": "BudgetAllocation",
           "required": true,
           "typeClasses": []
         },
@@ -519,6 +767,15 @@
           "description": "",
           "displayName": "CampaignName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -616,25 +873,34 @@
           },
           "description": "",
           "displayName": "IsActive",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "startDate": {
+        "launchedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartDate",
+          "displayName": "LaunchedAt",
           "required": false,
           "typeClasses": []
         },
-        "status": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -661,7 +927,7 @@
     },
     "update-audience-targeting": {
       "apiName": "update-audience-targeting",
-      "description": "Modifies the demographic filter criteria of an audience segment to refine ad reach.",
+      "description": "Modifies the targetingCriteria of an audience segment to reflect updated targeting parameters.",
       "displayName": "Update Audience Targeting",
       "operations": [
         {
@@ -670,21 +936,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "demographicFilter": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DemographicFilter",
           "required": true,
           "typeClasses": []
         },
@@ -703,6 +969,15 @@
           },
           "description": "",
           "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "estimatedReach": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EstimatedReach",
           "required": true,
           "typeClasses": []
         },
@@ -768,30 +1043,48 @@
             }
           }
         },
-        "isAutoGenerated": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAutoGenerated",
+          "displayName": "IsActive",
           "required": false,
           "typeClasses": []
         },
-        "reachEstimate": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ReachEstimate",
-          "required": true,
-          "typeClasses": []
-        },
-        "segmentName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SegmentName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "segmentLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SegmentLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetingCriteria": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetingCriteria",
           "required": true,
           "typeClasses": []
         },
@@ -820,117 +1113,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-public-malak under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AdCampaign": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -939,19 +1224,45 @@
       },
       "linkTypes": [
         {
-          "apiName": "creatives",
+          "apiName": "creativeAssets",
           "cardinality": "MANY",
-          "displayName": "creatives",
+          "displayName": "creativeAssets",
           "linkTypeRid": "ri.AdCampaign.campaign-contains-creative.AdCreative",
           "objectTypeApiName": "AdCreative",
           "status": "ACTIVE"
         },
         {
-          "apiName": "signals",
+          "apiName": "targetedSegments",
           "cardinality": "MANY",
-          "displayName": "signals",
-          "linkTypeRid": "ri.AdCampaign.campaign-produces-signal.IntelligenceSignal",
-          "objectTypeApiName": "IntelligenceSignal",
+          "displayName": "targetedSegments",
+          "linkTypeRid": "ri.AdCampaign.campaign-targets-segment.AudienceSegment",
+          "objectTypeApiName": "AudienceSegment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "engagementRecords",
+          "cardinality": "MANY",
+          "displayName": "engagementRecords",
+          "linkTypeRid": "ri.AdCampaign.campaign-generates-metric.EngagementMetric",
+          "objectTypeApiName": "EngagementMetric",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.public-malak-ad-intelligence-to-repository-anchor.AdCampaign",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.public-malak-ad-intelligence-to-canonical-parent.AdCampaign",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -959,8 +1270,8 @@
         "aliases": [],
         "apiName": "AdCampaign",
         "datasources": [],
-        "description": "A social advertisement campaign managed through the Public Malak platform, containing one or more ad creatives targeting specific audience segments.",
-        "displayName": "Advertisement Campaign",
+        "description": "A top-level advertising campaign that orchestrates creative delivery, audience targeting, and performance tracking across social platforms.",
+        "displayName": "Ad Campaign",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -969,12 +1280,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "budgetAmount": {
+          "budgetAllocation": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "BudgetAmount",
-            "rid": "ri.AdCampaign.budgetAmount",
+            "displayName": "BudgetAllocation",
+            "rid": "ri.AdCampaign.budgetAllocation",
             "status": {
               "type": "active"
             },
@@ -987,6 +1298,18 @@
             },
             "displayName": "CampaignName",
             "rid": "ri.AdCampaign.campaignName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AdCampaign.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1065,24 +1388,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startDate": {
+          "launchedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "StartDate",
-            "rid": "ri.AdCampaign.startDate",
+            "displayName": "LaunchedAt",
+            "rid": "ri.AdCampaign.launchedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.AdCampaign.status",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AdCampaign.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AdCampaign.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1123,7 +1458,7 @@
     "AdCreative": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1139,29 +1474,13 @@
           "linkTypeRid": "ri.AdCampaign.campaign-contains-creative.AdCreative",
           "objectTypeApiName": "AdCampaign",
           "status": "ACTIVE"
-        },
-        {
-          "apiName": "targetedSegments",
-          "cardinality": "MANY",
-          "displayName": "targetedSegments",
-          "linkTypeRid": "ri.AdCreative.creative-targets-segment.AudienceSegment",
-          "objectTypeApiName": "AudienceSegment",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "metrics",
-          "cardinality": "MANY",
-          "displayName": "metrics",
-          "linkTypeRid": "ri.AdCreative.creative-accumulates-metric.EngagementMetric",
-          "objectTypeApiName": "EngagementMetric",
-          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "AdCreative",
         "datasources": [],
-        "description": "An individual advertisement creative asset (image, video, or text) associated with a campaign, rendered via the kotoba-ui frontend.",
+        "description": "An individual creative asset (image, video, or copy) associated with one or more ad campaigns.",
         "displayName": "Ad Creative",
         "icon": {
           "color": "#2D72D2",
@@ -1171,6 +1490,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "approvedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ApprovedAt",
+            "rid": "ri.AdCreative.approvedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AdCreative.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1231,6 +1574,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "formatType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FormatType",
+            "rid": "ri.AdCreative.formatType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1243,36 +1598,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModified": {
+          "isApproved": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastModified",
-            "rid": "ri.AdCreative.lastModified",
+            "displayName": "IsApproved",
+            "rid": "ri.AdCreative.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mediaType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MediaType",
-            "rid": "ri.AdCreative.mediaType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AdCreative.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "renderEngine": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RenderEngine",
-            "rid": "ri.AdCreative.renderEngine",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AdCreative.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1302,18 +1657,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "viewCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ViewCount",
-            "rid": "ri.AdCreative.viewCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.AdCreative",
@@ -1325,7 +1668,7 @@
     "AudienceSegment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1334,21 +1677,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "targetingCreative",
+          "apiName": "targetingCampaign",
           "cardinality": "ONE",
-          "displayName": "targetingCreative",
+          "displayName": "targetingCampaign",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AdCreative.creative-targets-segment.AudienceSegment",
-          "objectTypeApiName": "AdCreative",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "refiningSignal",
-          "cardinality": "ONE",
-          "displayName": "refiningSignal",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IntelligenceSignal.signal-refines-segment.AudienceSegment",
-          "objectTypeApiName": "IntelligenceSignal",
+          "linkTypeRid": "ri.AdCampaign.campaign-targets-segment.AudienceSegment",
+          "objectTypeApiName": "AdCampaign",
           "status": "ACTIVE"
         }
       ],
@@ -1356,7 +1690,7 @@
         "aliases": [],
         "apiName": "AudienceSegment",
         "datasources": [],
-        "description": "A defined target audience group used for ad targeting within the Public Malak social intelligence platform.",
+        "description": "A defined audience cohort used for targeting within ad campaigns.",
         "displayName": "Audience Segment",
         "icon": {
           "color": "#2D72D2",
@@ -1366,24 +1700,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.AudienceSegment.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AudienceSegment.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "demographicFilter": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DemographicFilter",
-            "rid": "ri.AudienceSegment.demographicFilter",
+            "displayName": "CreatedAt",
+            "rid": "ri.AudienceSegment.createdAt",
             "status": {
               "type": "active"
             },
@@ -1414,6 +1748,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "estimatedReach": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EstimatedReach",
+            "rid": "ri.AudienceSegment.estimatedReach",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1438,36 +1784,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAutoGenerated": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAutoGenerated",
-            "rid": "ri.AudienceSegment.isAutoGenerated",
+            "displayName": "IsActive",
+            "rid": "ri.AudienceSegment.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reachEstimate": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ReachEstimate",
-            "rid": "ri.AudienceSegment.reachEstimate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "segmentName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SegmentName",
-            "rid": "ri.AudienceSegment.segmentName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AudienceSegment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AudienceSegment.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "segmentLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SegmentLabel",
+            "rid": "ri.AudienceSegment.segmentLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetingCriteria": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetingCriteria",
+            "rid": "ri.AudienceSegment.targetingCriteria",
             "status": {
               "type": "active"
             },
@@ -1505,10 +1875,10 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "EngagementMetric": {
+    "CampaignAnomaly": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1517,12 +1887,230 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceCreative",
+          "apiName": "originatingSignal",
           "cardinality": "ONE",
-          "displayName": "sourceCreative",
+          "displayName": "originatingSignal",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AdCreative.creative-accumulates-metric.EngagementMetric",
-          "objectTypeApiName": "AdCreative",
+          "linkTypeRid": "ri.IntelligenceSignal.signal-flags-anomaly.CampaignAnomaly",
+          "objectTypeApiName": "IntelligenceSignal",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CampaignAnomaly",
+        "datasources": [],
+        "description": "A flagged anomaly detected within campaign performance, requiring operator review and resolution.",
+        "displayName": "Campaign Anomaly",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "anomalyDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AnomalyDescription",
+            "rid": "ri.CampaignAnomaly.anomalyDescription",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CampaignAnomaly.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CampaignAnomaly.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CampaignAnomaly.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CampaignAnomaly.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CampaignAnomaly.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "flaggedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FlaggedAt",
+            "rid": "ri.CampaignAnomaly.flaggedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CampaignAnomaly.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isResolved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsResolved",
+            "rid": "ri.CampaignAnomaly.isResolved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CampaignAnomaly.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CampaignAnomaly.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severityLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SeverityLevel",
+            "rid": "ri.CampaignAnomaly.severityLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CampaignAnomaly.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CampaignAnomaly.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CampaignAnomaly",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "EngagementMetric": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "sourceCampaign",
+          "cardinality": "ONE",
+          "displayName": "sourceCampaign",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AdCampaign.campaign-generates-metric.EngagementMetric",
+          "objectTypeApiName": "AdCampaign",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "derivedSignals",
+          "cardinality": "MANY",
+          "displayName": "derivedSignals",
+          "linkTypeRid": "ri.EngagementMetric.metric-triggers-signal.IntelligenceSignal",
+          "objectTypeApiName": "IntelligenceSignal",
           "status": "ACTIVE"
         }
       ],
@@ -1530,7 +2118,7 @@
         "aliases": [],
         "apiName": "EngagementMetric",
         "datasources": [],
-        "description": "A measured engagement signal (click, share, conversion) recorded against an ad creative for performance analysis.",
+        "description": "A measured engagement data point (clicks, impressions, conversions) tied to a campaign and its creatives.",
         "displayName": "Engagement Metric",
         "icon": {
           "color": "#2D72D2",
@@ -1540,6 +2128,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EngagementMetric.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1576,18 +2176,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "eventTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EventTimestamp",
-            "rid": "ri.EngagementMetric.eventTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1612,12 +2200,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "isAnomalous": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.EngagementMetric.isVerified",
+            "displayName": "IsAnomalous",
+            "rid": "ri.EngagementMetric.isAnomalous",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "measuredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "MeasuredAt",
+            "rid": "ri.EngagementMetric.measuredAt",
             "status": {
               "type": "active"
             },
@@ -1642,6 +2242,30 @@
             },
             "displayName": "MetricValue",
             "rid": "ri.EngagementMetric.metricValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EngagementMetric.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EngagementMetric.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1682,7 +2306,7 @@
     "IntelligenceSignal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1691,20 +2315,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceCampaign",
+          "apiName": "sourceMetric",
           "cardinality": "ONE",
-          "displayName": "sourceCampaign",
+          "displayName": "sourceMetric",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AdCampaign.campaign-produces-signal.IntelligenceSignal",
-          "objectTypeApiName": "AdCampaign",
+          "linkTypeRid": "ri.EngagementMetric.metric-triggers-signal.IntelligenceSignal",
+          "objectTypeApiName": "EngagementMetric",
           "status": "ACTIVE"
         },
         {
-          "apiName": "refinedSegments",
+          "apiName": "flaggedAnomalies",
           "cardinality": "MANY",
-          "displayName": "refinedSegments",
-          "linkTypeRid": "ri.IntelligenceSignal.signal-refines-segment.AudienceSegment",
-          "objectTypeApiName": "AudienceSegment",
+          "displayName": "flaggedAnomalies",
+          "linkTypeRid": "ri.IntelligenceSignal.signal-flags-anomaly.CampaignAnomaly",
+          "objectTypeApiName": "CampaignAnomaly",
           "status": "ACTIVE"
         }
       ],
@@ -1712,7 +2336,7 @@
         "aliases": [],
         "apiName": "IntelligenceSignal",
         "datasources": [],
-        "description": "A derived analytical signal produced by the etzhayyim-wasm intelligence engine for campaign optimization and audience insight.",
+        "description": "An actionable intelligence signal derived from engagement patterns, used to drive campaign optimization decisions.",
         "displayName": "Intelligence Signal",
         "icon": {
           "color": "#2D72D2",
@@ -1722,6 +2346,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IntelligenceSignal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "confidenceScore": {
             "dataType": {
               "type": "double"
@@ -1740,6 +2376,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.IntelligenceSignal.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "detectedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DetectedAt",
+            "rid": "ri.IntelligenceSignal.detectedAt",
             "status": {
               "type": "active"
             },
@@ -1782,18 +2430,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GeneratedAt",
-            "rid": "ri.IntelligenceSignal.generatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1806,24 +2442,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiresReview": {
+          "isApproved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "RequiresReview",
-            "rid": "ri.IntelligenceSignal.requiresReview",
+            "displayName": "IsApproved",
+            "rid": "ri.IntelligenceSignal.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signalPayload": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignalPayload",
-            "rid": "ri.IntelligenceSignal.signalPayload",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IntelligenceSignal.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IntelligenceSignal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1872,54 +2520,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "publicMalakAdIntelligenceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "publicMalakAdIntelligenceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.public-malak-ad-intelligence-to-repository-anchor.AdCampaign",
+          "objectTypeApiName": "AdCampaign",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "publicMalakAdIntelligenceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "publicMalakAdIntelligenceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.public-malak-ad-intelligence-to-canonical-parent.AdCampaign",
+          "objectTypeApiName": "AdCampaign",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiPublicMalak",
-    "description": "Ontology for tracking social advertisement campaigns, ad creatives, audience segments, and engagement metrics within the Public Malak appview platform.",
-    "displayName": "Public Malak Social Ad Intelligence",
+    "description": "Domain ontology for the Public Malak social advertisement intelligence platform, governing ad campaigns, creative assets, audience segments, engagement metrics, and intelligence signals through a Pala",
+    "displayName": "Public Malak Ad Intelligence Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-public-malak-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -1,4 +1,5 @@
 export {
+  approveAdCreative,
   approveIntelligenceSignal,
   flagEngagementAnomaly,
   launchCampaign,
@@ -10,7 +11,16 @@ export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
-export { AdCampaign, AdCreative, AudienceSegment, EngagementMetric, IntelligenceSignal } from './ontology/objects.js';
+export {
+  AdCampaign,
+  AdCreative,
+  AudienceSegment,
+  CampaignAnomaly,
+  EngagementMetric,
+  RepositoryAnchor,
+  IntelligenceSignal,
+  SekaiShushuDomain,
+} from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
 export * as $Queries from './ontology/queries.js';

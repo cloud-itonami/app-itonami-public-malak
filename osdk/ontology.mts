@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,74 +34,117 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-public-malak under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objAdCampaign = defineObject({
   apiName: "AdCampaign",
-  displayName: "Advertisement Campaign",
-  pluralDisplayName: "Advertisement Campaigns",
-  description: "A social advertisement campaign managed through the Public Malak platform, containing one or more ad creatives targeting specific audience segments.",
+  displayName: "Ad Campaign",
+  pluralDisplayName: "Ad Campaigns",
+  description: "A top-level advertising campaign that orchestrates creative delivery, audience targeting, and performance tracking across social platforms.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     campaignName: str(),
-    status: str(),
-    budgetAmount: dbl(),
-    startDate: ts(),
+    budgetAllocation: dbl(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    launchedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,21 +154,23 @@ export const objAdCreative = defineObject({
   apiName: "AdCreative",
   displayName: "Ad Creative",
   pluralDisplayName: "Ad Creatives",
-  description: "An individual advertisement creative asset (image, video, or text) associated with a campaign, rendered via the kotoba-ui frontend.",
+  description: "An individual creative asset (image, video, or copy) associated with one or more ad campaigns.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     creativeTitle: str(),
-    mediaType: str(),
-    renderEngine: str(),
-    viewCount: int(),
-    lastModified: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    formatType: str(),
+    isApproved: bool(),
+    approvedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,20 +180,23 @@ export const objAudienceSegment = defineObject({
   apiName: "AudienceSegment",
   displayName: "Audience Segment",
   pluralDisplayName: "Audience Segments",
-  description: "A defined target audience group used for ad targeting within the Public Malak social intelligence platform.",
+  description: "A defined audience cohort used for targeting within ad campaigns.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    segmentName: str(),
-    reachEstimate: int(),
-    demographicFilter: str(),
-    isAutoGenerated: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    segmentLabel: str(),
+    estimatedReach: int(),
+    targetingCriteria: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -155,7 +206,7 @@ export const objEngagementMetric = defineObject({
   apiName: "EngagementMetric",
   displayName: "Engagement Metric",
   pluralDisplayName: "Engagement Metrics",
-  description: "A measured engagement signal (click, share, conversion) recorded against an ad creative for performance analysis.",
+  description: "A measured engagement data point (clicks, impressions, conversions) tied to a campaign and its creatives.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -163,12 +214,15 @@ export const objEngagementMetric = defineObject({
     entityId: str(),
     metricType: str(),
     metricValue: dbl(),
-    eventTimestamp: ts(),
-    isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    measuredAt: ts(),
+    isAnomalous: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -178,7 +232,7 @@ export const objIntelligenceSignal = defineObject({
   apiName: "IntelligenceSignal",
   displayName: "Intelligence Signal",
   pluralDisplayName: "Intelligence Signals",
-  description: "A derived analytical signal produced by the etzhayyim-wasm intelligence engine for campaign optimization and audience insight.",
+  description: "An actionable intelligence signal derived from engagement patterns, used to drive campaign optimization decisions.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -186,13 +240,41 @@ export const objIntelligenceSignal = defineObject({
     entityId: str(),
     signalType: str(),
     confidenceScore: dbl(),
-    signalPayload: str(),
-    generatedAt: ts(),
-    requiresReview: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    detectedAt: ts(),
+    isApproved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objCampaignAnomaly = defineObject({
+  apiName: "CampaignAnomaly",
+  displayName: "Campaign Anomaly",
+  pluralDisplayName: "Campaign Anomalys",
+  description: "A flagged anomaly detected within campaign performance, requiring operator review and resolution.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    anomalyDescription: str(),
+    severityLevel: int(),
+    flaggedAt: ts(),
+    isResolved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -203,9 +285,9 @@ export const linkCampaignContainsCreative = defineLink({
   one: {
     object: objAdCampaign,
     metadata: {
-      apiName: "creatives",
-      displayName: "creatives",
-      pluralDisplayName: "creatives",
+      apiName: "creativeAssets",
+      displayName: "creativeAssets",
+      pluralDisplayName: "creativeAssets",
       visibility: "NORMAL",
     },
   },
@@ -221,10 +303,10 @@ export const linkCampaignContainsCreative = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCreativeTargetsSegment = defineLink({
-  apiName: "creativeTargetsSegment",
+export const linkCampaignTargetsSegment = defineLink({
+  apiName: "campaignTargetsSegment",
   one: {
-    object: objAdCreative,
+    object: objAdCampaign,
     metadata: {
       apiName: "targetedSegments",
       displayName: "targetedSegments",
@@ -235,51 +317,28 @@ export const linkCreativeTargetsSegment = defineLink({
   toMany: {
     object: objAudienceSegment,
     metadata: {
-      apiName: "targetingCreative",
-      displayName: "targetingCreative",
-      pluralDisplayName: "targetingCreative",
+      apiName: "targetingCampaign",
+      displayName: "targetingCampaign",
+      pluralDisplayName: "targetingCampaign",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCreativeAccumulatesMetric = defineLink({
-  apiName: "creativeAccumulatesMetric",
+export const linkCampaignGeneratesMetric = defineLink({
+  apiName: "campaignGeneratesMetric",
   one: {
-    object: objAdCreative,
+    object: objAdCampaign,
     metadata: {
-      apiName: "metrics",
-      displayName: "metrics",
-      pluralDisplayName: "metrics",
+      apiName: "engagementRecords",
+      displayName: "engagementRecords",
+      pluralDisplayName: "engagementRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objEngagementMetric,
-    metadata: {
-      apiName: "sourceCreative",
-      displayName: "sourceCreative",
-      pluralDisplayName: "sourceCreative",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkCampaignProducesSignal = defineLink({
-  apiName: "campaignProducesSignal",
-  one: {
-    object: objAdCampaign,
-    metadata: {
-      apiName: "signals",
-      displayName: "signals",
-      pluralDisplayName: "signals",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objIntelligenceSignal,
     metadata: {
       apiName: "sourceCampaign",
       displayName: "sourceCampaign",
@@ -290,40 +349,109 @@ export const linkCampaignProducesSignal = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSignalRefinesSegment = defineLink({
-  apiName: "signalRefinesSegment",
+export const linkMetricTriggersSignal = defineLink({
+  apiName: "metricTriggersSignal",
   one: {
-    object: objIntelligenceSignal,
+    object: objEngagementMetric,
     metadata: {
-      apiName: "refinedSegments",
-      displayName: "refinedSegments",
-      pluralDisplayName: "refinedSegments",
+      apiName: "derivedSignals",
+      displayName: "derivedSignals",
+      pluralDisplayName: "derivedSignals",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAudienceSegment,
+    object: objIntelligenceSignal,
     metadata: {
-      apiName: "refiningSignal",
-      displayName: "refiningSignal",
-      pluralDisplayName: "refiningSignal",
+      apiName: "sourceMetric",
+      displayName: "sourceMetric",
+      pluralDisplayName: "sourceMetric",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkSignalFlagsAnomaly = defineLink({
+  apiName: "signalFlagsAnomaly",
+  one: {
+    object: objIntelligenceSignal,
+    metadata: {
+      apiName: "flaggedAnomalies",
+      displayName: "flaggedAnomalies",
+      pluralDisplayName: "flaggedAnomalies",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCampaignAnomaly,
+    metadata: {
+      apiName: "originatingSignal",
+      displayName: "originatingSignal",
+      pluralDisplayName: "originatingSignal",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "publicMalakAdIntelligenceToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "publicMalakAdIntelligenceGovernedRecords",
+      displayName: "publicMalakAdIntelligenceGovernedRecords",
+      pluralDisplayName: "publicMalakAdIntelligenceGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAdCampaign,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "publicMalakAdIntelligenceToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "publicMalakAdIntelligenceDomainItems",
+      displayName: "publicMalakAdIntelligenceDomainItems",
+      pluralDisplayName: "publicMalakAdIntelligenceDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAdCampaign,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionLaunchCampaign = defineCreateObjectAction({
   objectType: objAdCampaign,
   apiName: "launch-campaign",
   displayName: "Launch Campaign",
-  description: "Transitions an advertisement campaign from draft status to active, initiating ad delivery across targeted audience segments.",
+  description: "Initiates a new ad campaign by setting isActive to true and recording the launchedAt timestamp. Requires VALIDATE_AND_EXECUTE execution mode.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     campaignName: reqStr(),
-    status: reqStr(),
-    budgetAmount: reqDbl(),
+    budgetAllocation: reqDbl(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -336,51 +464,13 @@ export const actionPauseCampaign = defineCreateObjectAction({
   objectType: objAdCampaign,
   apiName: "pause-campaign",
   displayName: "Pause Campaign",
-  description: "Suspends active ad delivery for a campaign while preserving all creative and targeting configurations.",
+  description: "Suspends an active campaign by setting isActive to false, halting creative delivery and audience targeting.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     campaignName: reqStr(),
-    status: reqStr(),
-    budgetAmount: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionUpdateAudienceTargeting = defineCreateObjectAction({
-  objectType: objAudienceSegment,
-  apiName: "update-audience-targeting",
-  displayName: "Update Audience Targeting",
-  description: "Modifies the demographic filter criteria of an audience segment to refine ad reach.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    segmentName: reqStr(),
-    reachEstimate: reqInt(),
-    demographicFilter: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionFlagEngagementAnomaly = defineCreateObjectAction({
-  objectType: objEngagementMetric,
-  apiName: "flag-engagement-anomaly",
-  displayName: "Flag Engagement Anomaly",
-  description: "Marks an engagement metric record as requiring fraud verification review by an operator.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    metricType: reqStr(),
-    metricValue: reqDbl(),
-    eventTimestamp: reqTs(),
+    budgetAllocation: reqDbl(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -393,13 +483,70 @@ export const actionApproveIntelligenceSignal = defineCreateObjectAction({
   objectType: objIntelligenceSignal,
   apiName: "approve-intelligence-signal",
   displayName: "Approve Intelligence Signal",
-  description: "Approves a pending intelligence signal for automated application to campaign optimization.",
+  description: "Marks an intelligence signal as reviewed and approved (isApproved=true) for downstream campaign optimization actions.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     signalType: reqStr(),
     confidenceScore: reqDbl(),
-    signalPayload: reqStr(),
+    detectedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionFlagEngagementAnomaly = defineCreateObjectAction({
+  objectType: objCampaignAnomaly,
+  apiName: "flag-engagement-anomaly",
+  displayName: "Flag Engagement Anomaly",
+  description: "Creates a new anomaly record linked to a flagged engagement metric, recording the severity level and timestamp.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    anomalyDescription: reqStr(),
+    severityLevel: reqInt(),
+    flaggedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionUpdateAudienceTargeting = defineCreateObjectAction({
+  objectType: objAudienceSegment,
+  apiName: "update-audience-targeting",
+  displayName: "Update Audience Targeting",
+  description: "Modifies the targetingCriteria of an audience segment to reflect updated targeting parameters.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    segmentLabel: reqStr(),
+    estimatedReach: reqInt(),
+    targetingCriteria: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionApproveAdCreative = defineCreateObjectAction({
+  objectType: objAdCreative,
+  apiName: "approve-ad-creative",
+  displayName: "Approve Ad Creative",
+  description: "Approves a creative asset for campaign delivery by setting isApproved to true and recording the approval timestamp.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    creativeTitle: reqStr(),
+    formatType: reqStr(),
+    isApproved: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
