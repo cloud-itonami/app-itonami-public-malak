@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace pauseCampaign {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    budgetAmount: {
-      displayName: 'BudgetAmount';
+    budgetAllocation: {
+      displayName: 'BudgetAllocation';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -21,6 +21,12 @@ export namespace pauseCampaign {
       displayName: 'CampaignName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -56,19 +62,25 @@ export namespace pauseCampaign {
     isActive: {
       displayName: 'IsActive';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    startDate: {
-      displayName: 'StartDate';
+    launchedAt: {
+      displayName: 'LaunchedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    status: {
-      displayName: 'Status';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +98,14 @@ export namespace pauseCampaign {
   };
 
   /**
-   * Suspends active ad delivery for a campaign while preserving all creative and targeting configurations.
+   * Suspends an active campaign by setting isActive to false, halting creative delivery and audience targeting.
    */
   export interface Params {
-    readonly budgetAmount: ActionParam.PrimitiveType<'double'>;
+    readonly budgetAllocation: ActionParam.PrimitiveType<'double'>;
 
     readonly campaignName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +117,13 @@ export namespace pauseCampaign {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly startDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly launchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace pauseCampaign {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Suspends active ad delivery for a campaign while preserving all creative and targeting configurations.
+     * Suspends an active campaign by setting isActive to false, halting creative delivery and audience targeting.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: pauseCampaign.Params,
@@ -132,29 +148,31 @@ export namespace pauseCampaign {
 }
 
 /**
- * Suspends active ad delivery for a campaign while preserving all creative and targeting configurations.
+ * Suspends an active campaign by setting isActive to false, halting creative delivery and audience targeting.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} budgetAmount
+ * @param {ActionParam.PrimitiveType<"double">} budgetAllocation
  * @param {ActionParam.PrimitiveType<"string">} campaignName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [startDate]
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"timestamp">} [launchedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface pauseCampaign extends ActionDefinition<pauseCampaign.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'pauseCampaign';
-    description: 'Suspends active ad delivery for a campaign while preserving all creative and targeting configurations.';
+    description: 'Suspends an active campaign by setting isActive to false, halting creative delivery and audience targeting.';
     displayName: 'Pause Campaign';
     modifiedEntities: {
       AdCampaign: {

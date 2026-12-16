@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AdCampaign } from './AdCampaign.js';
-import type { AudienceSegment } from './AudienceSegment.js';
+import type { EngagementMetric } from './EngagementMetric.js';
+import type { CampaignAnomaly } from './CampaignAnomaly.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +18,33 @@ import type {
 
 export namespace IntelligenceSignal {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'confidenceScore'
     | 'createdAt'
+    | 'detectedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'generatedAt'
     | 'governanceStatus'
-    | 'requiresReview'
-    | 'signalPayload'
+    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'signalType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly refinedSegments: AudienceSegment.ObjectSet;
-    readonly sourceCampaign: $SingleLinkAccessor<AdCampaign>;
+    readonly flaggedAnomalies: CampaignAnomaly.ObjectSet;
+    readonly sourceMetric: $SingleLinkAccessor<EngagementMetric>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,6 +57,12 @@ export namespace IntelligenceSignal {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DetectedAt'
+     */
+    readonly detectedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -70,27 +84,27 @@ export namespace IntelligenceSignal {
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
-     */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresReview'
+     *   display name: 'IsApproved'
      */
-    readonly requiresReview: $PropType['boolean'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignalPayload'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly signalPayload: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface IntelligenceSignal extends $ObjectTypeDefinition {
     strictProps: IntelligenceSignal.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IntelligenceSignal';
-    description: 'A derived analytical signal produced by the etzhayyim-wasm intelligence engine for campaign optimization and audience insight.';
+    description: 'An actionable intelligence signal derived from engagement patterns, used to drive campaign optimization decisions.';
     displayName: 'Intelligence Signal';
     icon: {
       type: 'blueprint';
@@ -148,19 +162,25 @@ export interface IntelligenceSignal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      refinedSegments: $ObjectMetadata.Link<AudienceSegment, true>;
-      sourceCampaign: $ObjectMetadata.Link<AdCampaign, false>;
+      flaggedAnomalies: $ObjectMetadata.Link<CampaignAnomaly, true>;
+      sourceMetric: $ObjectMetadata.Link<EngagementMetric, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,6 +193,12 @@ export interface IntelligenceSignal extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DetectedAt'
+       */
+      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,27 +220,27 @@ export interface IntelligenceSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
-       */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresReview'
+       *   display name: 'IsApproved'
        */
-      requiresReview: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalPayload'
+       *   display name: 'OntologyVerificationState'
        */
-      signalPayload: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

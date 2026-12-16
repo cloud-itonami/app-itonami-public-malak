@@ -2,8 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AdCampaign } from './AdCampaign.js';
-import type { AudienceSegment } from './AudienceSegment.js';
-import type { EngagementMetric } from './EngagementMetric.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +17,38 @@ import type {
 
 export namespace AdCreative {
   export type PropertyKeys =
+    | 'approvedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'creativeTitle'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'formatType'
     | 'governanceStatus'
-    | 'lastModified'
-    | 'mediaType'
-    | 'renderEngine'
+    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'viewCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly metrics: EngagementMetric.ObjectSet;
     readonly parentCampaign: $SingleLinkAccessor<AdCampaign>;
-    readonly targetedSegments: AudienceSegment.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApprovedAt'
+     */
+    readonly approvedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,27 +82,33 @@ export namespace AdCreative {
     /**
      *   property status: active
      *
+     *   display name: 'FormatType'
+     */
+    readonly formatType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'IsApproved'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MediaType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly mediaType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RenderEngine'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly renderEngine: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,12 +121,6 @@ export namespace AdCreative {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ViewCount'
-     */
-    readonly viewCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -141,7 +151,7 @@ export interface AdCreative extends $ObjectTypeDefinition {
     strictProps: AdCreative.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AdCreative';
-    description: 'An individual advertisement creative asset (image, video, or text) associated with a campaign, rendered via the kotoba-ui frontend.';
+    description: 'An individual creative asset (image, video, or copy) associated with one or more ad campaigns.';
     displayName: 'Ad Creative';
     icon: {
       type: 'blueprint';
@@ -150,20 +160,30 @@ export interface AdCreative extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      metrics: $ObjectMetadata.Link<EngagementMetric, true>;
       parentCampaign: $ObjectMetadata.Link<AdCampaign, false>;
-      targetedSegments: $ObjectMetadata.Link<AudienceSegment, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApprovedAt'
+       */
+      approvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface AdCreative extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FormatType'
+       */
+      formatType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'IsApproved'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MediaType'
+       *   display name: 'OntologyVerificationState'
        */
-      mediaType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RenderEngine'
+       *   display name: 'RepositoryAnchorId'
        */
-      renderEngine: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,12 +256,6 @@ export interface AdCreative extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ViewCount'
-       */
-      viewCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.AdCreative';
     status: 'ACTIVE';

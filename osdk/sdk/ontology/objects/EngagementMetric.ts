@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AdCreative } from './AdCreative.js';
+import type { AdCampaign } from './AdCampaign.js';
+import type { IntelligenceSignal } from './IntelligenceSignal.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,33 @@ import type {
 
 export namespace EngagementMetric {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'eventTimestamp'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
+    | 'isAnomalous'
+    | 'measuredAt'
     | 'metricType'
     | 'metricValue'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceCreative: $SingleLinkAccessor<AdCreative>;
+    readonly derivedSignals: IntelligenceSignal.ObjectSet;
+    readonly sourceCampaign: $SingleLinkAccessor<AdCampaign>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +66,6 @@ export namespace EngagementMetric {
     /**
      *   property status: active
      *
-     *   display name: 'EventTimestamp'
-     */
-    readonly eventTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,9 +78,15 @@ export namespace EngagementMetric {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'IsAnomalous'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly isAnomalous: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MeasuredAt'
+     */
+    readonly measuredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -88,6 +99,18 @@ export namespace EngagementMetric {
      *   display name: 'MetricValue'
      */
     readonly metricValue: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +153,7 @@ export interface EngagementMetric extends $ObjectTypeDefinition {
     strictProps: EngagementMetric.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EngagementMetric';
-    description: 'A measured engagement signal (click, share, conversion) recorded against an ad creative for performance analysis.';
+    description: 'A measured engagement data point (clicks, impressions, conversions) tied to a campaign and its creatives.';
     displayName: 'Engagement Metric';
     icon: {
       type: 'blueprint';
@@ -139,18 +162,25 @@ export interface EngagementMetric extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceCreative: $ObjectMetadata.Link<AdCreative, false>;
+      derivedSignals: $ObjectMetadata.Link<IntelligenceSignal, true>;
+      sourceCampaign: $ObjectMetadata.Link<AdCampaign, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,12 +202,6 @@ export interface EngagementMetric extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EventTimestamp'
-       */
-      eventTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,9 +214,15 @@ export interface EngagementMetric extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'IsAnomalous'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAnomalous: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MeasuredAt'
+       */
+      measuredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,6 +235,18 @@ export interface EngagementMetric extends $ObjectTypeDefinition {
        *   display name: 'MetricValue'
        */
       metricValue: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

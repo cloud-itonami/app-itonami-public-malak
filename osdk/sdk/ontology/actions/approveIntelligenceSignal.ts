@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveIntelligenceSignal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     confidenceScore: {
       displayName: 'ConfidenceScore';
       multiplicity: false;
@@ -19,6 +25,12 @@ export namespace approveIntelligenceSignal {
     };
     createdAt: {
       displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    detectedAt: {
+      displayName: 'DetectedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -41,28 +53,28 @@ export namespace approveIntelligenceSignal {
       nullable: false;
       type: 'string';
     };
-    generatedAt: {
-      displayName: 'GeneratedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    requiresReview: {
-      displayName: 'RequiresReview';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    signalPayload: {
-      displayName: 'SignalPayload';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     signalType: {
@@ -86,12 +98,16 @@ export namespace approveIntelligenceSignal {
   };
 
   /**
-   * Approves a pending intelligence signal for automated application to campaign optimization.
+   * Marks an intelligence signal as reviewed and approved (isApproved=true) for downstream campaign optimization actions.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly detectedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,13 +115,13 @@ export namespace approveIntelligenceSignal {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly requiresReview?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly signalPayload: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly signalType: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +133,7 @@ export namespace approveIntelligenceSignal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Approves a pending intelligence signal for automated application to campaign optimization.
+     * Marks an intelligence signal as reviewed and approved (isApproved=true) for downstream campaign optimization actions.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveIntelligenceSignal.Params,
@@ -132,21 +148,23 @@ export namespace approveIntelligenceSignal {
 }
 
 /**
- * Approves a pending intelligence signal for automated application to campaign optimization.
+ * Marks an intelligence signal as reviewed and approved (isApproved=true) for downstream campaign optimization actions.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} confidenceScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} detectedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresReview]
- * @param {ActionParam.PrimitiveType<"string">} signalPayload
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} signalType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +172,7 @@ export namespace approveIntelligenceSignal {
 export interface approveIntelligenceSignal extends ActionDefinition<approveIntelligenceSignal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveIntelligenceSignal';
-    description: 'Approves a pending intelligence signal for automated application to campaign optimization.';
+    description: 'Marks an intelligence signal as reviewed and approved (isApproved=true) for downstream campaign optimization actions.';
     displayName: 'Approve Intelligence Signal';
     modifiedEntities: {
       IntelligenceSignal: {

@@ -2,7 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AdCreative } from './AdCreative.js';
-import type { IntelligenceSignal } from './IntelligenceSignal.js';
+import type { AudienceSegment } from './AudienceSegment.js';
+import type { EngagementMetric } from './EngagementMetric.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +21,48 @@ import type {
 
 export namespace AdCampaign {
   export type PropertyKeys =
-    | 'budgetAmount'
+    | 'budgetAllocation'
     | 'campaignName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'startDate'
-    | 'status'
+    | 'launchedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly creatives: AdCreative.ObjectSet;
-    readonly signals: IntelligenceSignal.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly creativeAssets: AdCreative.ObjectSet;
+    readonly engagementRecords: EngagementMetric.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly targetedSegments: AudienceSegment.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BudgetAmount'
+     *   display name: 'BudgetAllocation'
      */
-    readonly budgetAmount: $PropType['double'] | undefined;
+    readonly budgetAllocation: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CampaignName'
      */
     readonly campaignName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +102,21 @@ export namespace AdCampaign {
     /**
      *   property status: active
      *
-     *   display name: 'StartDate'
+     *   display name: 'LaunchedAt'
      */
-    readonly startDate: $PropType['timestamp'] | undefined;
+    readonly launchedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +159,8 @@ export interface AdCampaign extends $ObjectTypeDefinition {
     strictProps: AdCampaign.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AdCampaign';
-    description: 'A social advertisement campaign managed through the Public Malak platform, containing one or more ad creatives targeting specific audience segments.';
-    displayName: 'Advertisement Campaign';
+    description: 'A top-level advertising campaign that orchestrates creative delivery, audience targeting, and performance tracking across social platforms.';
+    displayName: 'Ad Campaign';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,14 +168,17 @@ export interface AdCampaign extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      creatives: $ObjectMetadata.Link<AdCreative, true>;
-      signals: $ObjectMetadata.Link<IntelligenceSignal, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      creativeAssets: $ObjectMetadata.Link<AdCreative, true>;
+      engagementRecords: $ObjectMetadata.Link<EngagementMetric, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      targetedSegments: $ObjectMetadata.Link<AudienceSegment, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +187,21 @@ export interface AdCampaign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BudgetAmount'
+       *   display name: 'BudgetAllocation'
        */
-      budgetAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      budgetAllocation: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CampaignName'
        */
       campaignName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +241,21 @@ export interface AdCampaign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StartDate'
+       *   display name: 'LaunchedAt'
        */
-      startDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      launchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'OntologyVerificationState'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

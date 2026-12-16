@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-public-malak
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.publicmalakadintelligence.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-public-malak")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 4963)
+    (:md/sha256 "8b6ddb6e59cfecc8cec82aa15c8c2c937fbc99aea8e4de216adfe7e807545b7d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 461)
+    (:md/sha256 "b84bc57679c6832130574811f501a1f9a865141093f5d10f1d769e555e1d2b22"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 6154)
+    (:md/sha256 "5071f0700cb1e6bc4056bc54d1de912e4d87fc4db49eee84f3f4b8bef6a6c4f2"))
+
+)
